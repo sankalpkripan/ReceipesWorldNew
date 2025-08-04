@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block start %}
+<div class="container mt-5" style="min-height: 95vh; background: linear-gradient(120deg, #f8fffe 0%, #e0eafc 100%); border-radius: 18px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); padding: 32px;">
+    <form class="col-6 mx-auto card p-4 shadow-lg" method="post" enctype="multipart/form-data" style="background: #fff; border-radius: 18px; max-width: 500px; border: none;">
+        {% csrf_token %}
+        <h2 class="text-center mb-3" style="font-weight: 700; color: #198754;">Add Recipe</h2>
+        <hr style="border-top: 2px solid #198754;">
+        <div class="mb-3 mt-1">
+            <label for="exampleInputEmail1" class="form-label" style="font-weight: 500;">Recipe Name</label>
+            <input name="receipe_name" required type="text" class="form-control" style="border-radius: 8px; border: 1px solid #ced4da;">
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label" style="font-weight: 500;">Recipe Description</label>
+            <textarea class="form-control" name="receipe_description" required style="width: 100%; resize: vertical; border-radius: 8px; border: 1px solid #ced4da; min-height: 80px;"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label" style="font-weight: 500;">Recipe Image</label>
+            <input name="receipe_image" type="file" class="form-control" required style="border-radius: 8px; border: 1px solid #ced4da;">
+        </div>
+        <button type="submit" class="btn btn-success w-100 mt-2" style="font-weight: 600; border-radius: 8px; font-size: 1.1rem;">Add Recipe</button>
+    </form>
+    <hr style="margin: 40px 0 30px 0; border-top: 2px solid #198754;">
+    <div class="mx-auto col-6 mb-4">
+        <form>
+            <div class="mb-3">
+                <label for="searchInput" class="form-label" style="font-weight: 500;">Search</label>
+                <input name="search" id="searchInput" type="text" class="form-control" style="border-radius: 8px; border: 1px solid #ced4da;">
+            </div>
+            <button type="submit" class="btn btn-primary w-100" style="font-weight: 600; border-radius: 8px;">Search</button>
+        </form>
+    </div>
+    <style>
+        table, th, td {
+            border: 1px solid #b2bec3;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        th, td {
+            padding: 12px;
+        }
+        th {
+            background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+            color: #222;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        tr:nth-child(even) {
+            background: #f1f2f6;
+        }
+        tr:nth-child(odd) {
+            background: #fff;
+        }
+        .table thead tr {
+            border-bottom: 2px solid #198754;
+        }
+        .btn-success {
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+            color: #fff;
+            border: none;
+        }
+        .btn-danger {
+            background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+            color: #fff;
+            border: none;
+        }
+        .btn-success:hover, .btn-danger:hover {
+            opacity: 0.85;
+        }
+    </style>
+    <table class="table mt-4" style="border-radius: 12px; overflow: hidden;">
+        <thead>
+            <tr>
+                <th scope="col" class="text-center">S.No</th>
+                <th scope="col" class="text-center">Recipe Name</th>
+                <th scope="col" class="text-center">Recipe Description</th>
+                <th scope="col" class="text-center">Recipe Image</th>
+                <th scope="col" class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for receipe in receipes %}
+            <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ receipe.receipe_name }}</td>
+                <td>{{ receipe.receipe_description }}</td>
+                <td>
+                    <img src="/media/{{ receipe.receipe_image }}" style="height:80px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                </td>
+                <td class="text-center">
+                    <a href="/delete_receipe/{{ receipe.id }}/" class="btn btn-danger me-2" style="margin-right: 8px;">Delete</a>
+                    <a href="/update_receipe/{{ receipe.id }}/" class="btn btn-success">Update</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

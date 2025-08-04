@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{%  block start %}
+    
+<div class="container mt-5" style="min-height: 90vh; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+    <form class="col-6 mx-auto card p-4 shadow-lg" method="post" enctype="multipart/form-data" style="background: #fff; border-radius: 18px; max-width: 450px;">
+        {% csrf_token %}
+        <h2 class="text-center mb-3" style="font-weight: 700; color: #007bff;">Registration</h2>
+        <hr style="border-top: 2px solid #007bff;">
+        {% if messages %}
+        <div class="alert alert-warning" role="alert" style="font-size: 1rem;">
+            {% for message in messages %}
+            {{ message }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="mb-3">
+            <label for="firstName" class="form-label" style="font-weight: 500;">First name</label>
+            <input type="text" class="form-control" name="first_name" id="firstName" style="border-radius: 8px; border: 1px solid #ced4da;">
+        </div>
+      
+        <div class="mb-3">
+            <label for="lastName" class="form-label" style="font-weight: 500;">Last name</label>
+            <input type="text" class="form-control" name="last_name" id="lastName" style="border-radius: 8px; border: 1px solid #ced4da;">
+        </div>
+
+        <div class="mb-3">
+            <label for="username" class="form-label" style="font-weight: 500;">Username</label>
+            <input type="text" class="form-control" name="username" id="username" style="border-radius: 8px; border: 1px solid #ced4da;">
+            <div id="emailHelp" class="form-text" style="color: #6c757d;">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label" style="font-weight: 500;">Password</label>
+            <input type="password" class="form-control" name="password" id="exampleInputPassword1" style="border-radius: 8px; border: 1px solid #ced4da;">
+        </div>
+        <p class="mt-2" style="font-size: 1rem;">Already have an account? <a href="/login/" style="color: #007bff; text-decoration: underline;">Login</a></p>
+        <button type="submit" class="btn btn-primary w-100 mt-2" style="font-weight: 600; border-radius: 8px;">Submit</button>
+    </form>
+</div>
+    
+
+
+{% endblock %}
